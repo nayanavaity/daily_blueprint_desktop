@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nayana · 2-Month Blueprint (B&W)</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Mulish', sans-serif;
+  background: #F5F5F5;
+  color: #111111;
+  font-size: 16px;
+}
+
+.wrap { max-width: 100%; padding: 32px 28px 80px; }
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 40px 0 32px;
+  border-bottom: 2px solid #CCCCCC;
+  margin-bottom: 36px;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #111111; color: #fff;
+  padding: 7px 20px; border-radius: 40px;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 16px; font-family: 'Mulish', sans-serif;
+}
+.hero-tag span { width: 7px; height: 7px; border-radius: 50%; background: #BFDBFE; display: inline-block; animation: blink 1.6s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+.hero h1 {
+  font-family: 'Mulish', sans-serif;
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 900; letter-spacing: -1px;
+  color: #111111; margin-bottom: 10px;
+}
+.hero p { font-size: 17px; color: #444444; font-weight: 500; font-family: 'Mulish', sans-serif; }
+
+/* EFFORT SUMMARY BAR */
+.effort-bar {
+  background: #fff;
+  border: 2px solid #CCCCCC;
+  border-radius: 20px;
+  padding: 24px 32px;
+  margin-bottom: 28px;
+  display: flex; align-items: center;
+  flex-wrap: wrap; gap: 24px;
+  box-shadow: 0 4px 20px rgba(37,99,235,0.08);
+}
+.effort-bar h3 {
+  font-family: 'Mulish', sans-serif;
+  font-size: 18px; font-weight: 800;
+  color: #111111; margin-right: auto;
+}
+.effort-stat {
+  text-align: center;
+}
+.effort-stat .num {
+  font-family: 'Mulish', sans-serif;
+  font-size: 32px; font-weight: 900;
+  color: #111111; line-height: 1;
+}
+.effort-stat .lbl {
+  font-size: 12px; font-weight: 600;
+  color: #888888; text-transform: uppercase;
+  letter-spacing: 1px; margin-top: 2px;
+}
+.effort-progress {
+  flex: 1; min-width: 200px;
+}
+.effort-progress .bar-wrap {
+  background: #CCCCCC;
+  border-radius: 10px; height: 12px;
+  overflow: hidden; margin-top: 6px;
+}
+.effort-progress .bar-fill {
+  height: 100%; background: #111111;
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+.effort-progress .bar-lbl {
+  font-size: 12px; font-weight: 700;
+  color: #444444;
+}
+
+/* LEGEND */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 28px; justify-content: center;
+}
+.leg {
+  display: flex; align-items: center; gap: 7px;
+  background: #fff; border: 1.5px solid #CCCCCC;
+  border-radius: 30px; padding: 7px 14px;
+  font-size: 13px; font-weight: 700; color: #111111;
+  font-family: 'Mulish', sans-serif;
+}
+.leg-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+/* TABLE WRAPPER */
+.tt-scroll { overflow-x: auto; border-radius: 20px; box-shadow: 0 8px 40px rgba(37,99,235,0.1); margin-bottom: 48px; }
+
+/* MAIN TABLE */
+.tt {
+  border-collapse: separate; border-spacing: 0;
+  background: #fff;
+  border: 2px solid #CCCCCC;
+  border-radius: 20px; overflow: hidden;
+  min-width: 1300px; width: 100%;
+}
+
+/* COLUMN HEADERS = TIME */
+.tt thead th {
+  background: #111111;
+  color: #fff;
+  padding: 16px 8px;
+  font-family: 'Mulish', sans-serif;
+  font-size: 13px; font-weight: 800;
+  letter-spacing: 0.5px; text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.15);
+  white-space: nowrap; min-width: 115px;
+}
+.tt thead th:first-child {
+  min-width: 85px;
+  position: sticky; left: 0; z-index: 3;
+  background: #2563EB;
+}
+.tt thead th.travel-col { background: #555555; color: #fff; }
+.tt thead th.evening-col { background: #222222; }
+
+/* ROW HEADERS = DAY NAMES */
+.tt tbody tr td.day-cell {
+  background: #111111;
+  color: #fff;
+  font-family: 'Mulish', sans-serif;
+  font-size: 14px; font-weight: 900;
+  text-align: center;
+  padding: 0 12px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  white-space: nowrap;
+  border-right: 2px solid #CCCCCC;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  position: sticky; left: 0; z-index: 1;
+}
+.tt tbody tr:nth-child(6) td.day-cell,
+.tt tbody tr:nth-child(7) td.day-cell { background: #333333; }
+
+/* CELLS */
+.tt tbody td {
+  border: 1px solid #E0E0E0;
+  padding: 4px; vertical-align: top;
+}
+
+.cell {
+  border-radius: 11px;
+  padding: 9px 10px;
+  min-height: 76px;
+  display: flex; flex-direction: column;
+  justify-content: center; gap: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  user-select: none;
+}
+.cell:hover { transform: scale(1.02); filter: brightness(0.95); }
+.cell.done {
+  background: #000000 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.cell.done .ce, .cell.done .ct, .cell.done .cs { color: #fff !important; opacity: 1 !important; }
+.cell.done::after {
+  content: '✓ DONE';
+  position: absolute; top: 6px; right: 8px;
+  font-size: 9px; font-weight: 900;
+  color: #CCCCCC; letter-spacing: 1px;
+  font-family: 'Mulish', sans-serif;
+}
+
+/* TRAVEL CELL */
+.cell.travel {
+  background: #EFF6FF !important;
+  border: 2px dashed #BFDBFE !important;
+  cursor: default;
+}
+.cell.travel:hover { transform: none; filter: none; }
+
+/* CHECKABLE CELL (9–10 PM) */
+.cell.checkable {
+  border: 2px solid #111111;
+}
+.cell.checkable .check-row {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 4px;
+}
+.cell.checkable .check-box {
+  width: 18px; height: 18px; border-radius: 4px;
+  border: 2px solid #111111; background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; flex-shrink: 0;
+  transition: all 0.2s;
+}
+.cell.done .check-box {
+  background: #111111; border-color: #111111; color: #fff;
+}
+.cell.checkable .check-lbl {
+  font-size: 11px; font-weight: 700; color: #111111;
+  font-family: 'Mulish', sans-serif;
+}
+.cell.done.checkable .check-lbl { color: #CCCCCC; }
+
+.ce { font-size: 18px; line-height: 1; margin-bottom: 2px; }
+.ct { font-family: 'Mulish', sans-serif; font-size: 13px; font-weight: 800; line-height: 1.3; color: inherit; }
+.cs { font-size: 12px; font-weight: 500; opacity: 0.75; line-height: 1.3; margin-top: 2px; }
+
+/* CELL COLOUR THEMES — uniform blue palette, NO navy */
+.c-run      { background: #E8E8E8; color: #111111; }
+.c-pmp      { background: #D0D0D0; color: #111111; }
+.c-speak    { background: #444444; color: #ffffff; }
+.c-job      { background: #222222; color: #ffffff; }
+.c-coursera { background: #F5F5F5; color: #111111; border: 1.5px solid #CCCCCC; }
+.c-agentic  { background: #111111; color: #ffffff; }
+.c-content  { background: #333333; color: #ffffff; }
+.c-spirit   { background: #F0F0F0; color: #111111; border: 1.5px dashed #999999; }
+.c-social   { background: #BBBBBB; color: #111111; }
+.c-rest     { background: #FAFAFA; color: #888888; }
+.c-food     { background: #EEEEEE; color: #555555; }
+.c-travel   { background: #F5F5F5; color: #93C5FD; border: 2px dashed #BFDBFE; cursor: default; }
+.c-check    { background: #F0F0F0; color: #111111; border: 2px solid #111111; }
+.c-pmp-r    { background: #DBEAFE; color: #2563EB; }
+.c-pabbly   { background: #555555; color: #fff; }
+.c-free     { background: transparent; color: #AAAAAA; border: 1.5px dashed #AAAAAA; min-height: 76px; display:flex; align-items:center; justify-content:center; border-radius:11px; font-size:13px; font-weight:700; }
+
+/* DAILY EFFORT TABLE */
+.daily-effort {
+  background: #fff;
+  border: 2px solid #CCCCCC;
+  border-radius: 20px;
+  padding: 28px 32px;
+  margin-bottom: 48px;
+  box-shadow: 0 4px 20px rgba(37,99,235,0.08);
+}
+.daily-effort h3 {
+  font-family: 'Mulish', sans-serif;
+  font-size: 20px; font-weight: 900;
+  color: #111111; margin-bottom: 20px;
+}
+.de-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+.de-card {
+  background: #F0F0F0;
+  border: 2px solid #CCCCCC;
+  border-radius: 14px; padding: 16px 12px;
+  text-align: center; transition: all 0.2s;
+}
+.de-day {
+  font-family: 'Mulish', sans-serif;
+  font-size: 12px; font-weight: 900;
+  color: #444444; letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.de-units {
+  font-family: 'Mulish', sans-serif;
+  font-size: 28px; font-weight: 900;
+  color: #111111; line-height: 1;
+}
+.de-max { font-size: 12px; font-weight: 600; color: #888888; margin-top: 2px; }
+.de-bar-wrap { background: #CCCCCC; border-radius: 6px; height: 6px; margin-top: 8px; overflow: hidden; }
+.de-bar { height: 100%; background: #111111; border-radius: 6px; transition: width 0.4s ease; }
+
+/* NOTIFICATION BOX */
+.notif {
+  background: #111111;
+  border-radius: 24px; padding: 36px 44px;
+  color: #fff; display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px; align-items: center;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+  margin-bottom: 40px;
+}
+.notif-icon { font-size: 38px; }
+.notif-title { font-family: 'Mulish', sans-serif; font-size: 24px; font-weight: 900; margin-bottom: 8px; }
+.notif-body { font-size: 15px; color: #CCCCCC; line-height: 1.7; margin-bottom: 18px; font-weight: 500; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip { background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.2); color: #fff; padding: 8px 16px; border-radius: 30px; font-size: 13px; font-weight: 700; font-family: 'Mulish', sans-serif; }
+
+/* FOOTER */
+.footer { text-align: center; padding-top: 28px; border-top: 2px solid #CCCCCC; }
+.footer p { font-size: 16px; color: #444444; font-family: 'Mulish', sans-serif; font-weight: 600; }
+.footer strong { font-weight: 900; color: #111111; }
+
+@media(max-width:700px){ .notif { grid-template-columns: 1fr; } .de-grid { grid-template-columns: repeat(4,1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag"><span></span> 2-Month Interactive Timetable · Jun 6 – Aug 6, 2026</div>
+    <h1>Nayana's Daily Blueprint</h1>
+    <p>10 Goals · 8 Weeks · Click any task to mark Done · Track your daily efforts</p>
+  </div>
+
+  <!-- EFFORT SUMMARY BAR -->
+  <div class="effort-bar">
+    <h3>📊 Total Effort Tracker</h3>
+    <div class="effort-stat">
+      <div class="num" id="total-done">0</div>
+      <div class="lbl">Tasks Done</div>
+    </div>
+    <div class="effort-stat">
+      <div class="num" id="total-units">0</div>
+      <div class="lbl">Units Earned</div>
+    </div>
+    <div class="effort-stat">
+      <div class="num" id="total-possible">0</div>
+      <div class="lbl">Total Possible</div>
+    </div>
+    <div class="effort-progress">
+      <div class="bar-lbl" id="progress-label">0% Complete</div>
+      <div class="bar-wrap">
+        <div class="bar-fill" id="progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:#DBEAFE;border:1px solid #BFDBFE"></div> Treadmill</div>
+    <div class="leg"><div class="leg-dot" style="background:#BFDBFE"></div> PMP Study</div>
+    <div class="leg"><div class="leg-dot" style="background:#93C5FD"></div> Speaking</div>
+    <div class="leg"><div class="leg-dot" style="background:#60A5FA"></div> Job Applications</div>
+    <div class="leg"><div class="leg-dot" style="background:#EFF6FF;border:1.5px solid #BFDBFE"></div> Coursera</div>
+    <div class="leg"><div class="leg-dot" style="background:#3B82F6"></div> Agentic AI</div>
+    <div class="leg"><div class="leg-dot" style="background:#2563EB"></div> Content Creation</div>
+    <div class="leg"><div class="leg-dot" style="background:#BFDBFE;border:1px solid #93C5FD"></div> Social & Joy</div>
+    <div class="leg"><div class="leg-dot" style="background:#EFF6FF;border:1.5px dashed #93C5FD"></div> Spiritual</div>
+    <div class="leg"><div class="leg-dot" style="background:#F0F6FF;border:2px dashed #BFDBFE"></div> 🚗 Travel (Free)</div>
+    <div class="leg"><div class="leg-dot" style="background:#2563EB"></div> Pabbly / Saleshandy</div>
+    <div class="leg"><div class="leg-dot" style="background:#1E3A8A"></div> ✓ Done (clicked)</div>
+  </div>
+
+  <!-- TIMETABLE -->
+  <div class="tt-scroll">
+  <table class="tt">
+    <thead>
+      <tr>
+        <th>DAY ↓ / TIME →</th>
+        <th>7:00–7:30<br>Treadmill</th>
+        <th style="background:#555555;">7:30–8:00<br>🧘 Meditation / Reading</th>
+        <th>8:00–8:30<br>🌿 Prepare & Freshen Up</th>
+        <th class="travel-col">8:30–10:00<br>🚗 Travel</th>
+        <th>10:00–11:00<br>Morning</th>
+        <th>11:00–11:30<br>Speaking</th>
+        <th>11:30–12:30<br>Focus</th>
+        <th>12:30–1:00<br>Job Apply</th>
+        <th>1:00–2:00<br>Lunch</th>
+        <th>2:00–3:30<br>Afternoon</th>
+        <th>3:30–5:00<br>Deep Work</th>
+        <th>5:00–6:00<br>Evening 1</th>
+        <th>6:00–7:00<br>Evening 2</th>
+        <th>7:00–7:30<br>🧘 Meditation</th>
+        <th>7:30–9:00<br>🍽️ Dinner</th>
+        <th class="evening-col">9:00–10:00<br>✅ Check</th>
+        <th>10:00–11:00<br>Wind Down</th>
+      </tr>
+    </thead>
+    <tbody id="timetable-body">
+
+      <!-- MONDAY -->
+      <tr>
+        <td class="day-cell">MON</td>
+        <td><div class="cell c-run" data-day="0" data-task="Treadmill"><span class="ce">🏃‍♀️</span><span class="ct">Treadmill</span><span class="cs">30 mins</span></div></td>
+        <td><div class="cell c-spirit" data-day="0" data-task="Meditation & Book Reading"><span class="ce">🧘</span><span class="ct">Meditation / Book Reading</span><span class="cs">Morning ritual</span></div></td>
+        <td><div class="cell c-run" data-day="0" data-task="Prepare &amp; Freshen Up"><span class="ce">🌿</span><span class="ct">Prepare &amp; Freshen Up</span><span class="cs">Ready for day</span></div></td>
+        <td><div class="cell c-travel" style="cursor:default"><span class="ce">🚗</span><span class="ct">Travelling</span><span class="cs">Free · podcast</span></div></td>
+        <td><div class="cell c-pmp" data-day="0" data-task="PMP MCQ Practice"><span class="ce">🏆</span><span class="ct">PMP — MCQ Practice</span><span class="cs">30 questions</span></div></td>
+        <td><div class="cell c-speak" data-day="0" data-task="Speaking Mastery"><span class="ce">🎤</span><span class="ct">Speaking Mastery</span><span class="cs">Record 12–15 mins</span></div></td>
+        <td><div class="cell c-pmp" data-day="0" data-task="PMP Content Review"><span class="ce">📖</span><span class="ct">PMP Content Review</span><span class="cs">Chapter deep dive</span></div></td>
+        <td><div class="cell c-job" data-day="0" data-task="Job Applications"><span class="ce">💼</span><span class="ct">Job Applications</span><span class="cs">LinkedIn · portals</span></div></td>
+        <td><div class="cell c-food" data-day="0" data-task="Lunch & Rest"><span class="ce">🍱</span><span class="ct">Lunch & Rest</span><span class="cs">Nourish · recharge</span></div></td>
+        <td><div class="cell c-coursera" data-day="0" data-task="Coursera IT Automation"><span class="ce">💻</span><span class="ct">Coursera</span><span class="cs">IT Automation</span></div></td>
+        <td><div class="cell c-pmp" data-day="0" data-task="PMP Flashcards"><span class="ce">🏆</span><span class="ct">PMP Flashcards</span><span class="cs">Revision cards</span></div></td>
+        <td><div class="cell c-pabbly" data-day="0" data-task="Pabbly — Automation & Outreach"><span class="ce">⚙️</span><span class="ct">Pabbly / Saleshandy</span><span class="cs">Automation · outreach</span></div></td>
+        <td><div class="cell c-content" data-day="0" data-task="Content Script Writing"><span class="ce">✍️</span><span class="ct">Content Scripts</span><span class="cs">Plan next shoot</span></div></td>
+        <td><div class="cell c-spirit" data-day="0" data-task="Meditation"><span class="ce">🧘</span><span class="ct">Meditation</span><span class="cs">Daily ritual</span></div></td>
+        <td><div class="cell c-spirit" data-day="0" data-task="Evening Meditation"><span class="ce">🧘</span><span class="ct">Evening Meditation</span><span class="cs">Reflect · breathe · peace</span></div></td>
+        <td><div class="cell c-check checkable" data-day="0" data-task="Day Review & Planning"><span class="ce">📋</span><span class="ct">Day Review & Plan</span><div class="check-row"><div class="check-box">✓</div><span class="check-lbl">Mark Done</span></div></div></td>
+        <td><div class="cell c-rest" data-day="0" data-task="Wind Down & Sleep"><span class="ce">🌙</span><span class="ct">Wind Down</span><span class="cs">Sleep by 11 PM</span></div></td>
+      </tr>
+
+      <!-- TUESDAY -->
+      <tr>
+        <td class="day-cell">TUE</td>
+        <td><div class="cell c-run" data-day="1" data-task="Treadmill"><span class="ce">🏃‍♀️</span><span class="ct">Treadmill</span><span class="cs">30 mins</span></div></td>
+        <td><div class="cell c-spirit" data-day="1" data-task="Meditation & Book Reading"><span class="ce">🧘</span><span class="ct">Meditation / Book Reading</span><span class="cs">Morning ritual</span></div></td>
+        <td><div class="cell c-run" data-day="1" data-task="Prepare &amp; Freshen Up"><span class="ce">🌿</span><span class="ct">Prepare &amp; Freshen Up</span><span class="cs">Ready for day</span></div></td>
+        <td><div class="cell c-travel" style="cursor:default"><span class="ce">🚗</span><span class="ct">Travelling</span><span class="cs">Free · podcast</span></div></td>
+        <td><div class="cell c-pmp" data-day="1" data-task="PMP Content Review"><span class="ce">🏆</span><span class="ct">PMP Content Review</span><span class="cs">Chapter study</span></div></td>
+        <td><div class="cell c-speak" data-day="1" data-task="Speaking Mastery"><span class="ce">🎤</span><span class="ct">Speaking Mastery</span><span class="cs">Record 12–15 mins</span></div></td>
+        <td><div class="cell c-job" data-day="1" data-task="Employer Discussion"><span class="ce">🤝</span><span class="ct">Employer Discussion</span><span class="cs">Recruiter · follow-up</span></div></td>
+        <td><div class="cell c-job" data-day="1" data-task="Job Applications"><span class="ce">💼</span><span class="ct">Job Applications</span><span class="cs">LinkedIn · portals</span></div></td>
+        <td><div class="cell c-food" data-day="1" data-task="Lunch & Rest"><span class="ce">🍱</span><span class="ct">Lunch & Rest</span><span class="cs">Nourish · recharge</span></div></td>
+        <td><div class="cell c-coursera" data-day="1" data-task="Coursera IT Automation"><span class="ce">💻</span><span class="ct">Coursera</span><span class="cs">IT Automation</span></div></td>
+        <td><div class="cell c-pmp" data-day="1" data-task="PMP Mock Questions"><span class="ce">🏆</span><span class="ct">PMP Mock Qs</span><span class="cs">Timed practice</span></div></td>
+        <td><div class="cell c-social" data-day="1" data-task="Social — Walk / Outing"><span class="ce">🚶‍♀️</span><span class="ct">Evening Walk</span><span class="cs">Friend / solo</span></div></td>
+        <td><div class="cell c-pabbly" data-day="1" data-task="Pabbly — Automation & Outreach"><span class="ce">⚙️</span><span class="ct">Pabbly / Saleshandy</span><span class="cs">Sequences · follow-ups</span></div></td>
+        <td><div class="cell c-spirit" data-day="1" data-task="Meditation"><span class="ce">🧘</span><span class="ct">Meditation</span><span class="cs">Daily ritual</span></div></td>
+        <td><div class="cell c-spirit" data-day="1" data-task="Evening Meditation"><span class="ce">🧘</span><span class="ct">Evening Meditation</span><span class="cs">Reflect · breathe · peace</span></div></td>
+        <td><div class="cell c-check checkable" data-day="1" data-task="Day Review & Planning"><span class="ce">📋</span><span class="ct">Day Review & Plan</span><div class="check-row"><div class="check-box">✓</div><span class="check-lbl">Mark Done</span></div></div></td>
+        <td><div class="cell c-rest" data-day="1" data-task="Wind Down & Sleep"><span class="ce">🌙</span><span class="ct">Wind Down</span><span class="cs">Sleep by 11 PM</span></div></td>
+      </tr>
+
+      <!-- WEDNESDAY -->
+      <tr>
+        <td class="day-cell">WED</td>
+        <td><div class="cell c-run" data-day="2" data-task="Treadmill"><span class="ce">🏃‍♀️</span><span class="ct">Treadmill</span><span class="cs">30 mins</span></div></td>
+        <td><div class="cell c-spirit" data-day="2" data-task="Meditation & Book Reading"><span class="ce">🧘</span><span class="ct">Meditation / Book Reading</span><span class="cs">Morning ritual</span></div></td>
+        <td><div class="cell c-run" data-day="2" data-task="Prepare &amp; Freshen Up"><span class="ce">🌿</span><span class="ct">Prepare &amp; Freshen Up</span><span class="cs">Ready for day</span></div></td>
+        <td><div class="cell c-travel" style="cursor:default"><span class="ce">🚗</span><span class="ct">Travelling</span><span class="cs">Free · podcast</span></div></td>
+        <td><div class="cell c-pmp" data-day="2" data-task="PMP MCQ Practice"><span class="ce">🏆</span><span class="ct">PMP — MCQ Practice</span><span class="cs">30 questions</span></div></td>
+        <td><div class="cell c-speak" data-day="2" data-task="Speaking Mastery"><span class="ce">🎤</span><span class="ct">Speaking Mastery</span><span class="cs">Record 12–15 mins</span></div></td>
+        <td><div class="cell c-content" data-day="2" data-task="Content Shoot Prep"><span class="ce">🎬</span><span class="ct">Content Shoot Prep</span><span class="cs">Setup · script final</span></div></td>
+        <td><div class="cell c-job" data-day="2" data-task="Job Applications"><span class="ce">💼</span><span class="ct">Job Applications</span><span class="cs">LinkedIn · portals</span></div></td>
+        <td><div class="cell c-food" data-day="2" data-task="Lunch & Rest"><span class="ce">🍱</span><span class="ct">Lunch & Rest</span><span class="cs">Nourish · recharge</span></div></td>
+        <td><div class="cell c-content" data-day="2" data-task="Content Shoot — YouTube/Instagram"><span class="ce">🎬</span><span class="ct">Content Shoot</span><span class="cs">YouTube · Instagram</span></div></td>
+        <td><div class="cell c-content" data-day="2" data-task="Content Edit & Schedule"><span class="ce">✂️</span><span class="ct">Edit & Schedule</span><span class="cs">Vizard.ai · Pabbly</span></div></td>
+        <td><div class="cell c-pmp" data-day="2" data-task="PMP Flashcards"><span class="ce">🏆</span><span class="ct">PMP Flashcards</span><span class="cs">Quick revision</span></div></td>
+        <td><div class="cell c-social" data-day="2" data-task="Social — Movie / Outing / Friend Time"><span class="ce">🎬</span><span class="ct">Movie / Outing</span><span class="cs">Friends · fun · recharge</span></div></td>
+        <td><div class="cell c-spirit" data-day="2" data-task="Meditation"><span class="ce">🧘</span><span class="ct">Meditation</span><span class="cs">Daily ritual</span></div></td>
+        <td><div class="cell c-spirit" data-day="2" data-task="Evening Meditation"><span class="ce">🧘</span><span class="ct">Evening Meditation</span><span class="cs">Reflect · breathe · peace</span></div></td>
+        <td><div class="cell c-check checkable" data-day="2" data-task="Day Review & Planning"><span class="ce">📋</span><span class="ct">Day Review & Plan</span><div class="check-row"><div class="check-box">✓</div><span class="check-lbl">Mark Done</span></div></div></td>
+        <td><div class="cell c-rest" data-day="2" data-task="Wind Down & Sleep"><span class="ce">🌙</span><span class="ct">Wind Down</span><span class="cs">Sleep by 11 PM</span></div></td>
+      </tr>
+
+      <!-- THURSDAY -->
+      <tr>
+        <td class="day-cell">THU</td>
+        <td><div class="cell c-run" data-day="3" data-task="Treadmill"><span class="ce">🏃‍♀️</span><span class="ct">Treadmill</span><span class="cs">30 mins</span></div></td>
+        <td><div class="cell c-spirit" data-day="3" data-task="Meditation & Book Reading"><span class="ce">🧘</span><span class="ct">Meditation / Book Reading</span><span class="cs">Morning ritual</span></div></td>
+        <td><div class="cell c-run" data-day="3" data-task="Prepare &amp; Freshen Up"><span class="ce">🌿</span><span class="ct">Prepare &amp; Freshen Up</span><span class="cs">Ready for day</span></div></td>
+        <td><div class="cell c-travel" style="cursor:default"><span class="ce">🚗</span><span class="ct">Travelling</span><span class="cs">Free · podcast</span></div></td>
+        <td><div class="cell c-pmp" data-day="3" data-task="PMP Content Review"><span class="ce">🏆</span><span class="ct">PMP Content Review</span><span class="cs">Chapter study</span></div></td>
+        <td><div class="cell c-speak" data-day="3" data-task="Speaking Mastery"><span class="ce">🎤</span><span class="ct">Speaking Mastery</span><span class="cs">Record 12–15 mins</span></div></td>
+        <td><div class="cell c-job" data-day="3" data-task="Employer Discussion"><span class="ce">🤝</span><span class="ct">Employer Discussion</span><span class="cs">Recruiter · calls</span></div></td>
+        <td><div class="cell c-job" data-day="3" data-task="Job Applications"><span class="ce">💼</span><span class="ct">Job Applications</span><span class="cs">LinkedIn · portals</span></div></td>
+        <td><div class="cell c-food" data-day="3" data-task="Lunch & Rest"><span class="ce">🍱</span><span class="ct">Lunch & Rest</span><span class="cs">Nourish · recharge</span></div></td>
+        <td><div class="cell c-coursera" data-day="3" data-task="Coursera IT Automation"><span class="ce">💻</span><span class="ct">Coursera</span><span class="cs">IT Automation</span></div></td>
+        <td><div class="cell c-pmp" data-day="3" data-task="PMP Mock Test"><span class="ce">🏆</span><span class="ct">PMP Mock Test</span><span class="cs">50Q full exam</span></div></td>
+        <td><div class="cell c-social" data-day="3" data-task="Social — Call Near & Dear"><span class="ce">📞</span><span class="ct">Call Near & Dear</span><span class="cs">Relatives · friends</span></div></td>
+        <td><div class="cell c-pabbly" data-day="3" data-task="Pabbly — Automation & Outreach"><span class="ce">⚙️</span><span class="ct">Pabbly / Saleshandy</span><span class="cs">Workflows · campaigns</span></div></td>
+        <td><div class="cell c-spirit" data-day="3" data-task="Meditation"><span class="ce">🧘</span><span class="ct">Meditation</span><span class="cs">Daily ritual</span></div></td>
+        <td><div class="cell c-spirit" data-day="3" data-task="Evening Meditation"><span class="ce">🧘</span><span class="ct">Evening Meditation</span><span class="cs">Reflect · breathe · peace</span></div></td>
+        <td><div class="cell c-check checkable" data-day="3" data-task="Day Review & Planning"><span class="ce">📋</span><span class="ct">Day Review & Plan</span><div class="check-row"><div class="check-box">✓</div><span class="check-lbl">Mark Done</span></div></div></td>
+        <td><div class="cell c-rest" data-day="3" data-task="Wind Down & Sleep"><span class="ce">🌙</span><span class="ct">Wind Down</span><span class="cs">Sleep by 11 PM</span></div></td>
+      </tr>
+
+      <!-- FRIDAY -->
+      <tr>
+        <td class="day-cell">FRI</td>
+        <td><div class="cell c-run" data-day="4" data-task="Treadmill"><span class="ce">🏃‍♀️</span><span class="ct">Treadmill</span><span class="cs">30 mins</span></div></td>
+        <td><div class="cell c-spirit" data-day="4" data-task="Meditation & Book Reading"><span class="ce">🧘</span><span class="ct">Meditation / Book Reading</span><span class="cs">Morning ritual</span></div></td>
+        <td><div class="cell c-run" data-day="4" data-task="Prepare &amp; Freshen Up"><span class="ce">🌿</span><span class="ct">Prepare &amp; Freshen Up</span><span class="cs">Ready for day</span></div></td>
+        <td><div class="cell c-travel" style="cursor:default"><span class="ce">🚗</span><span class="ct">Travelling</span><span class="cs">Free · podcast</span></div></td>
+        <td><div class="cell c-pmp" data-day="4" data-task="PMP Weekly Review"><span class="ce">🏆</span><span class="ct">PMP Weekly Review</span><span class="cs">Mock analysis</span></div></td>
+        <td><div class="cell c-speak" data-day="4" data-task="Speaking Mastery"><span class="ce">🎤</span><span class="ct">Speaking Mastery</span><span class="cs">Record 12–15 mins</span></div></td>
+        <td><div class="cell c-content" data-day="4" data-task="Content Shoot — YouTube/Instagram"><span class="ce">🎬</span><span class="ct">Content Shoot</span><span class="cs">YouTube · Instagram</span></div></td>
+        <td><div class="cell c-job" data-day="4" data-task="Job Applications"><span class="ce">💼</span><span class="ct">Job Applications</span><span class="cs">LinkedIn · portals</span></div></td>
+        <td><div class="cell c-food" data-day="4" data-task="Lunch & Rest"><span class="ce">🍱</span><span class="ct">Lunch & Rest</span><span class="cs">Nourish · recharge</span></div></td>
+        <td><div class="cell c-content" data-day="4" data-task="Content Edit & Schedule"><span class="ce">✂️</span><span class="ct">Edit & Schedule</span><span class="cs">Vizard.ai · Pabbly</span></div></td>
+        <td><div class="cell c-social" data-day="4" data-task="Social — Friend Meetup / Movie"><span class="ce">🎉</span><span class="ct">Friend Meetup</span><span class="cs">Movie · outing · fun</span></div></td>
+        <td><div class="cell c-pmp" data-day="4" data-task="PMP Night MCQs"><span class="ce">🏆</span><span class="ct">PMP Night MCQs</span><span class="cs">Weak areas</span></div></td>
+        <td><div class="cell c-free" data-day="4" data-task="Free Evening">🎊 Free Eve</div></td>
+        <td><div class="cell c-spirit" data-day="4" data-task="Meditation"><span class="ce">🧘</span><span class="ct">Meditation</span><span class="cs">Daily ritual</span></div></td>
+        <td><div class="cell c-spirit" data-day="4" data-task="Evening Meditation"><span class="ce">🧘</span><span class="ct">Evening Meditation</span><span class="cs">Reflect · breathe · peace</span></div></td>
+        <td><div class="cell c-check checkable" data-day="4" data-task="Day Review & Planning"><span class="ce">📋</span><span class="ct">Day Review & Plan</span><div class="check-row"><div class="check-box">✓</div><span class="check-lbl">Mark Done</span></div></div></td>
+        <td><div class="cell c-rest" data-day="4" data-task="Wind Down & Sleep"><span class="ce">🌙</span><span class="ct">Wind Down</span><span class="cs">Sleep by 11 PM</span></div></td>
+      </tr>
+
+      <!-- SATURDAY -->
+      <tr>
+        <td class="day-cell">SAT</td>
+        <td><div class="cell c-run" data-day="5" data-task="Treadmill"><span class="ce">🏃‍♀️</span><span class="ct">Treadmill</span><span class="cs">30 mins</span></div></td>
+        <td><div class="cell c-spirit" data-day="5" data-task="Meditation & Book Reading"><span class="ce">🧘</span><span class="ct">Meditation / Book Reading</span><span class="cs">Morning ritual</span></div></td>
+        <td><div class="cell c-rest" data-day="5" data-task="Slow Morning & Planning"><span class="ce">☕</span><span class="ct">Slow Morning</span><span class="cs">Plan the week</span></div></td>
+        <td><div class="cell c-pmp" data-day="5" data-task="PMP MCQ Practice"><span class="ce">🏆</span><span class="ct">PMP MCQ Practice</span><span class="cs">30 questions</span></div></td>
+        <td><div class="cell c-speak" data-day="5" data-task="Speaking Mastery"><span class="ce">🎤</span><span class="ct">Speaking Mastery</span><span class="cs">Record 12–15 mins</span></div></td>
+        <td><div class="cell c-job" data-day="5" data-task="Job Applications — Deep Session"><span class="ce">💼</span><span class="ct">Job Apply — Deep</span><span class="cs">Weekend session</span></div></td>
+        <td><div class="cell c-job" data-day="5" data-task="Employer Research & Prep"><span class="ce">🔍</span><span class="ct">Employer Research</span><span class="cs">Company · role prep</span></div></td>
+        <td><div class="cell c-food" data-day="5" data-task="Lunch & Rest"><span class="ce">🍱</span><span class="ct">Lunch & Rest</span><span class="cs">Nourish · recharge</span></div></td>
+        <td><div class="cell c-agentic" data-day="5" data-task="Agentic AI Live Class"><span class="ce">🤖</span><span class="ct">Agentic AI LIVE</span><span class="cs">Simplilearn · Microsoft</span></div></td>
+        <td><div class="cell c-agentic" data-day="5" data-task="Agentic AI Live Class — continued"><span class="ce">🤖</span><span class="ct">Agentic AI LIVE</span><span class="cs">continues → 5 PM</span></div></td>
+        <td><div class="cell c-pabbly" data-day="5" data-task="Pabbly — Automation & Outreach"><span class="ce">⚙️</span><span class="ct">Pabbly / Saleshandy</span><span class="cs">Deep workflow setup</span></div></td>
+        <td><div class="cell c-coursera" data-day="5" data-task="Coursera Weekend Module"><span class="ce">💻</span><span class="ct">Coursera Module</span><span class="cs">Weekend study</span></div></td>
+        <td><div class="cell c-spirit" data-day="5" data-task="Meditation"><span class="ce">🧘</span><span class="ct">Meditation</span><span class="cs">Daily ritual</span></div></td>
+        <td><div class="cell c-social" data-day="5" data-task="Call Near & Dear Ones"><span class="ce">📞</span><span class="ct">Call Near & Dear</span><span class="cs">Daily connection</span></div></td>
+        <td><div class="cell c-pmp" data-day="5" data-task="PMP Mock Exam"><span class="ce">🏆</span><span class="ct">PMP Mock Exam</span><span class="cs">Full 50Q test</span></div></td>
+        <td><div class="cell c-check checkable" data-day="5" data-task="Day Review & Planning"><span class="ce">📋</span><span class="ct">Week Review & Plan</span><div class="check-row"><div class="check-box">✓</div><span class="check-lbl">Mark Done</span></div></div></td>
+        <td><div class="cell c-rest" data-day="5" data-task="Wind Down & Sleep"><span class="ce">🌙</span><span class="ct">Wind Down</span><span class="cs">Sleep by 11 PM</span></div></td>
+      </tr>
+
+      <!-- SUNDAY -->
+      <tr>
+        <td class="day-cell">SUN</td>
+        <td><div class="cell c-run" data-day="6" data-task="Treadmill"><span class="ce">🏃‍♀️</span><span class="ct">Treadmill</span><span class="cs">30 mins</span></div></td>
+        <td><div class="cell c-spirit" data-day="6" data-task="Meditation & Book Reading"><span class="ce">🧘</span><span class="ct">Meditation / Book Reading</span><span class="cs">Morning ritual</span></div></td>
+        <td><div class="cell c-social" data-day="6" data-task="Family & Personal Time"><span class="ce">🌿</span><span class="ct">Family & Personal Time</span><span class="cs">Fully present</span></div></td>
+        <td><div class="cell c-pmp" data-day="6" data-task="PMP Content Review"><span class="ce">🏆</span><span class="ct">PMP Content Review</span><span class="cs">Weekly chapter</span></div></td>
+        <td><div class="cell c-speak" data-day="6" data-task="Speaking Mastery"><span class="ce">🎤</span><span class="ct">Speaking Mastery</span><span class="cs">Record 12–15 mins</span></div></td>
+        <td><div class="cell c-social" data-day="6" data-task="Social — Call Near & Dear"><span class="ce">📞</span><span class="ct">Call Near & Dear</span><span class="cs">Relatives · old friends</span></div></td>
+        <td><div class="cell c-coursera" data-day="6" data-task="Coursera IT Automation"><span class="ce">💻</span><span class="ct">Coursera</span><span class="cs">IT Automation</span></div></td>
+        <td><div class="cell c-food" data-day="6" data-task="Lunch & Rest"><span class="ce">🍱</span><span class="ct">Lunch & Rest</span><span class="cs">Nourish · recharge</span></div></td>
+        <td><div class="cell c-agentic" data-day="6" data-task="Agentic AI Live Class"><span class="ce">🤖</span><span class="ct">Agentic AI LIVE</span><span class="cs">Simplilearn · Microsoft</span></div></td>
+        <td><div class="cell c-agentic" data-day="6" data-task="Agentic AI Live Class — continued"><span class="ce">🤖</span><span class="ct">Agentic AI LIVE</span><span class="cs">continues → 5 PM</span></div></td>
+        <td><div class="cell c-rest" data-day="6" data-task="Tea Break & Reflect"><span class="ce">🌅</span><span class="ct">Tea Break & Reflect</span><span class="cs">Recharge mindfully</span></div></td>
+        <td><div class="cell c-free" data-day="6" data-task="Free Time">🎉 Free Time</div></td>
+        <td><div class="cell c-spirit" data-day="6" data-task="Meditation"><span class="ce">🧘</span><span class="ct">Meditation</span><span class="cs">Daily ritual</span></div></td>
+        <td><div class="cell c-spirit" data-day="6" data-task="Evening Meditation & Gratitude"><span class="ce">🙏</span><span class="ct">Meditation & Gratitude</span><span class="cs">Reflect on the week</span></div></td>
+        <td><div class="cell c-rest" data-day="6" data-task="Week Planning"><span class="ce">📋</span><span class="ct">Week Planning</span><span class="cs">Set Monday goals</span></div></td>
+        <td><div class="cell c-check checkable" data-day="6" data-task="Day Review & Planning"><span class="ce">📋</span><span class="ct">Week Review & Plan</span><div class="check-row"><div class="check-box">✓</div><span class="check-lbl">Mark Done</span></div></div></td>
+        <td><div class="cell c-rest" data-day="6" data-task="Wind Down & Sleep"><span class="ce">🌙</span><span class="ct">Wind Down</span><span class="cs">Sleep by 11 PM</span></div></td>
+      </tr>
+
+    </tbody>
+  </table>
+  </div>
+
+  <!-- DAILY EFFORT TABLE -->
+  <div class="daily-effort">
+    <h3>📊 Daily Effort Counter — Each Task = 20 Units</h3>
+    <div class="de-grid" id="daily-grid">
+      <div class="de-card"><div class="de-day">MON</div><div class="de-units" id="d0-units">0</div><div class="de-max" id="d0-max">/ 0 units</div><div class="de-bar-wrap"><div class="de-bar" id="d0-bar" style="width:0%"></div></div></div>
+      <div class="de-card"><div class="de-day">TUE</div><div class="de-units" id="d1-units">0</div><div class="de-max" id="d1-max">/ 0 units</div><div class="de-bar-wrap"><div class="de-bar" id="d1-bar" style="width:0%"></div></div></div>
+      <div class="de-card"><div class="de-day">WED</div><div class="de-units" id="d2-units">0</div><div class="de-max" id="d2-max">/ 0 units</div><div class="de-bar-wrap"><div class="de-bar" id="d2-bar" style="width:0%"></div></div></div>
+      <div class="de-card"><div class="de-day">THU</div><div class="de-units" id="d3-units">0</div><div class="de-max" id="d3-max">/ 0 units</div><div class="de-bar-wrap"><div class="de-bar" id="d3-bar" style="width:0%"></div></div></div>
+      <div class="de-card"><div class="de-day">FRI</div><div class="de-units" id="d4-units">0</div><div class="de-max" id="d4-max">/ 0 units</div><div class="de-bar-wrap"><div class="de-bar" id="d4-bar" style="width:0%"></div></div></div>
+      <div class="de-card"><div class="de-day">SAT</div><div class="de-units" id="d5-units">0</div><div class="de-max" id="d5-max">/ 0 units</div><div class="de-bar-wrap"><div class="de-bar" id="d5-bar" style="width:0%"></div></div></div>
+      <div class="de-card"><div class="de-day">SUN</div><div class="de-units" id="d6-units">0</div><div class="de-max" id="d6-max">/ 0 units</div><div class="de-bar-wrap"><div class="de-bar" id="d6-bar" style="width:0%"></div></div></div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION -->
+  <div class="notif">
+    <div class="notif-icon">📲</div>
+    <div>
+      <div class="notif-title">Reminders & Accountability System</div>
+      <div class="notif-body">Google Calendar fires 10-min alerts for every slot. Gmail gets your weekly Sunday summary. WhatsApp nudges via Pabbly Connect — morning push at 7 AM and evening wrap at 10 PM daily on +91-9892003868.</div>
+      <div class="chips">
+        <span class="chip">📅 Google Calendar — 10 min alerts</span>
+        <span class="chip">📧 Gmail — Weekly Sunday Summary</span>
+        <span class="chip">💬 WhatsApp via Pabbly · +91-9892003868</span>
+        <span class="chip">🔔 7 AM Morning Nudge</span>
+        <span class="chip">🌙 10 PM Evening Wrap</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Built for <strong>Nayana</strong> · Jun 6 – Aug 6, 2026 · 9 Goals · 8 Weeks · Click every task · Count every unit · Win every day ✦</p>
+  </div>
+
+</div>
+
+<script>
+const UNITS_PER_TASK = 20;
+const state = {}; // taskId -> done boolean
+const dayTaskCount = [0,0,0,0,0,0,0];
+const dayTaskDone  = [0,0,0,0,0,0,0];
+
+// Init all clickable cells
+document.querySelectorAll('.cell[data-task]').forEach(cell => {
+  const day = parseInt(cell.dataset.day);
+  const task = cell.dataset.task;
+  const id = `d${day}-${task}`;
+  state[id] = false;
+  dayTaskCount[day]++;
+
+  cell.addEventListener('click', () => {
+    state[id] = !state[id];
+    if (state[id]) {
+      cell.classList.add('done');
+      dayTaskDone[day]++;
+    } else {
+      cell.classList.remove('done');
+      dayTaskDone[day]--;
+    }
+    // update check box text
+    const box = cell.querySelector('.check-box');
+    if (box) box.textContent = state[id] ? '✓' : '✓';
+    updateCounters();
+  });
+});
+
+function updateCounters() {
+  let totalDone = 0, totalPossible = 0;
+
+  for (let d = 0; d < 7; d++) {
+    const done  = dayTaskDone[d];
+    const total = dayTaskCount[d];
+    const units = done * UNITS_PER_TASK;
+    const maxU  = total * UNITS_PER_TASK;
+    const pct   = total > 0 ? Math.round((done / total) * 100) : 0;
+
+    document.getElementById(`d${d}-units`).textContent = units;
+    document.getElementById(`d${d}-max`).textContent   = `/ ${maxU} units`;
+    document.getElementById(`d${d}-bar`).style.width   = pct + '%';
+
+    totalDone     += done;
+    totalPossible += total;
+  }
+
+  const totalUnits    = totalDone * UNITS_PER_TASK;
+  const totalMaxUnits = totalPossible * UNITS_PER_TASK;
+  const overallPct    = totalPossible > 0 ? Math.round((totalDone / totalPossible) * 100) : 0;
+
+  document.getElementById('total-done').textContent    = totalDone;
+  document.getElementById('total-units').textContent   = totalUnits;
+  document.getElementById('total-possible').textContent= totalMaxUnits;
+  document.getElementById('progress-bar').style.width  = overallPct + '%';
+  document.getElementById('progress-label').textContent= overallPct + '% Complete';
+}
+
+// Init counters
+updateCounters();
+</script>
+</body>
+</html>
